@@ -2,7 +2,7 @@
 
 # DashboardIsBack
 
-The Dashboard from Mac OS X Lion, on today's macOS. The original widgets and artwork run unchanged; the app running them is new, native code for Apple silicon and Intel. Flips, slides and fades inside the widgets run at your screen's full refresh rate.
+The Dashboard from Mac OS X Lion, on today's macOS. The original widgets and artwork run unchanged; the app running them is new, native code for Apple silicon and Intel. All animations run at your screen's full refresh rate.
 
 <p align="center"><img src="docs/dashboard.png" width="100%" alt="The Dashboard with its widget bar open. A new Tile Game widget appears in a ripple."></p>
 
