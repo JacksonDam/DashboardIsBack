@@ -12,16 +12,27 @@ This repository and the app contain none of Apple's files. On first start the ap
 
 You need macOS 10.15 or later, on Apple silicon or Intel. So far it has only been tested on macOS 27 with Apple silicon, where the Intel version ran through Rosetta.
 
-1. Download this repository and run this in its folder:
+### Download the app
 
-   ```sh
-   ./install.sh
-   ```
+1. Download [Dashboard.app.zip](https://github.com/JacksonDam/DashboardIsBack/releases/latest/download/Dashboard.app.zip) from the [latest release](https://github.com/JacksonDam/DashboardIsBack/releases/latest), unzip it and move Dashboard to your Applications folder.
+2. The app is not yet notarized, so you will need to allow it to run the first time: open it once, then go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**. On macOS 14 and earlier, Control-click the app and choose **Open** instead.
 
-   It checks what the build needs, offers to install Apple's Command Line Tools if they are missing, builds the app and copies it to your Applications folder. `./install.sh --help` lists its options.
+### Or build it yourself
 
-2. Open Dashboard and choose **Download Lion from Apple** (4.7 GB, free). Wait for the download to finish.
-3. Choose **Choose Installer…**, or drag the downloaded `InstallMacOSX.dmg` to the window. An “Install Mac OS X Lion” app works too.
+An app that you build on your own Mac opens without that step.
+
+```
+git clone https://github.com/JacksonDam/DashboardIsBack.git
+cd DashboardIsBack
+./install.sh
+```
+
+`install.sh` checks what the build needs, offers to install Apple's Command Line Tools if they are missing, builds the app and copies it to your Applications folder. `./install.sh --help` lists its options.
+
+### Import Lion
+
+1. Open Dashboard and choose **Download Lion from Apple** (4.7 GB, free). Wait for the download to finish.
+2. Choose **Choose Installer…**, or drag the downloaded `InstallMacOSX.dmg` to the window. An “Install Mac OS X Lion” app works too.
 
 Importing takes a few seconds and about 40 MB. Afterwards you can delete the download.
 
