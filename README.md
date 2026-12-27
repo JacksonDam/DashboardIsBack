@@ -45,13 +45,14 @@ Importing takes a few seconds and about 40 MB. Afterwards you can delete the dow
 
 ## What does not work
 
-- ESPN, Flight Tracker, Movies, Ski Report and Translation: their servers are gone.
+- ESPN, Movies, Ski Report and Translation: their servers are gone.
 - Web Clip.
+- Flight Tracker only knows flights that are in the air or have just landed, and only where a receiver on the ground hears them, so not over the oceans. Its times can be a few minutes off.
 - Newer macOS puts the Dashboard to the right of the current desktop rather than left.
 
 ## Privacy
 
-Everything stays on your Mac, except for what the widgets look up: Weather uses open-meteo.com, Stocks uses Yahoo Finance, and Unit Converter uses frankfurter.dev.
+Everything stays on your Mac, except for what the widgets look up: Weather uses open-meteo.com, Stocks uses Yahoo Finance, Unit Converter uses frankfurter.dev, and Flight Tracker uses adsb.lol and open-meteo.com.
 
 ## Build
 
@@ -72,3 +73,5 @@ Everything stays on your Mac, except for what the widgets look up: Weather uses 
 ## License
 
 The code is available under the [MIT License](LICENSE.md). It does not cover Mac OS X, Dashboard or the widgets, which belong to Apple. This project is not connected to Apple.
+
+The flight data comes from [adsb.lol](https://www.adsb.lol) and is available under the [Open Database License](https://opendatacommons.org/licenses/odbl/).

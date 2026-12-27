@@ -147,8 +147,14 @@ static NSString *stand_in(NSURL *url)
         return [apple(@"System/Library/WidgetResources") stringByAppendingPathComponent:rest];
     }
     NSRange widget = [path rangeOfString:@".wdgt/"];
-    if (!widget.length || [files fileExistsAtPath:path]) return nil;
+    if (!widget.length) return nil;
     NSString *root = [path substringToIndex:NSMaxRange(widget) - 1], *rest = [path substringFromIndex:NSMaxRange(widget)];
+    NSString *parser = [rest isEqual:@"parser.js"] ? [NSBundle bundleWithPath:root].infoDictionary[@"Parser"] : nil;
+    if (parser) {
+        NSString *ours = [resources() stringByAppendingPathComponent:[@"Parsers" stringByAppendingPathComponent:parser.lastPathComponent]];
+        if ([files fileExistsAtPath:ours]) return ours;
+    }
+    if ([files fileExistsAtPath:path]) return nil;
     if ([path containsString:@"@2x."]) {
         NSString *small = [path stringByReplacingOccurrencesOfString:@"@2x." withString:@"."];
         return [files fileExistsAtPath:small] ? small : nil;

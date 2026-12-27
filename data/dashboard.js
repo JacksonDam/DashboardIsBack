@@ -176,15 +176,39 @@
     define('clearShadow', function () { this.shadowColor = 'transparent'; this.shadowBlur = this.shadowOffsetX = this.shadowOffsetY = 0; });
     define('setShadow', function (x, y, blur, c) { this.shadowOffsetX = x; this.shadowOffsetY = y; this.shadowBlur = blur; this.shadowColor = typeof c === 'string' ? c : 'rgba(0,0,0,0.5)'; });
 
-    /* Style properties that only old WebKit knew: -khtml-* gets its new name, -apple-dashboard-region tells where a widget is not dragged by */
+    /* An onclick looks for a function in the element first, and in 2011 an element had none of these. Tile Game's own click() was never found */
+    var click = HTMLElement.prototype.click;
+    [HTMLElement, Element, Document, DocumentFragment, CharacterData].forEach(function (kind) {
+        ['click', 'animate', 'remove', 'append', 'prepend', 'before', 'after', 'closest', 'replaceWith', 'scroll'].forEach(function (name) { delete kind.prototype[name]; });
+    });
+    HTMLInputElement.prototype.click = HTMLButtonElement.prototype.click = click;
+
+    /* WebKit puts the cursor where a selected text is clicked, also if the widget selected it only during that click */
+    var selected = null, select = HTMLInputElement.prototype.select;
+    HTMLInputElement.prototype.select = function () { selected = this; select.call(this); };
+    window.addEventListener('mousedown', function () { selected = null; }, true);
+    window.addEventListener('click', function () {
+        setTimeout(function () { if (selected && selected === document.activeElement) select.call(selected); }, 0);
+    }, true);
+
+    /* Dates took the name of a style */
+    var styles = { toLocaleTimeString: { short: { hour: 'numeric', minute: '2-digit' } },
+                   toLocaleDateString: { short: { year: '2-digit', month: 'numeric', day: 'numeric' }, medium: { year: 'numeric', month: 'short', day: 'numeric' }, long: { year: 'numeric', month: 'long', day: 'numeric' } } };
+    Object.keys(styles).forEach(function (name) {
+        var real = Date.prototype[name];
+        Date.prototype[name] = function (style) { return styles[name][style] ? real.call(this, [], styles[name][style]) : real.apply(this, arguments); };
+    });
+
+    /* Style that only old WebKit knew: -khtml-* gets its new name, -apple-dashboard-region tells where a widget is not dragged by, and a font may have a stray word at its end */
     function rules(text) {
         var found = [], pattern = /([^{}]+)\{([^{}]*)\}/g, match;
         text = text.replace(/\/\*[\s\S]*?\*\//g, '');
         while ((match = pattern.exec(text))) {
             var selector = match[1].trim();
-            if (selector.charAt(0) === '@' || !/-khtml-|-apple-dashboard-region/.test(match[2])) continue;
+            if (selector.charAt(0) === '@' || !/-khtml-|-apple-dashboard-region|" (bold|normal|italic)/.test(match[2])) continue;
             match[2].split(';').forEach(function (declaration) {
-                var region = /-apple-dashboard-region\s*:\s*(.*)/.exec(declaration);
+                var region = /-apple-dashboard-region\s*:\s*(.*)/.exec(declaration), font = /^\s*font\s*:(.*") (bold|normal|italic)\s*$/.exec(declaration);
+                if (font) found.push(selector + '{font:' + font[1] + '}');
                 if (region) { if (/control/.test(region[1])) regions.push(selector); }
                 else if (/^\s*-khtml-/.test(declaration)) found.push(selector + '{' + declaration.replace('-khtml-', '-webkit-') + '}');
             });
