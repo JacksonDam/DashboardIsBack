@@ -2,7 +2,7 @@
 
 # DashboardIsBack
 
-The Dashboard from Mac OS X Lion, on today's macOS. The original widgets and artwork run unchanged; the app running them is new, native code for Apple silicon and Intel. All animations run at your screen's full refresh rate.
+The Dashboard from Mac OS X Lion, on today's macOS. The original widgets and artwork run unchanged; the app running them is new, native code for Apple silicon. This also supports Intel machines running macOS 10.15 Catalina. All animations run at your screen's full refresh rate.
 
 <p align="center"><img src="docs/dashboard.png" width="100%" alt="The Dashboard with its widget bar open. A new Tile Game widget appears in a ripple."></p>
 
@@ -57,14 +57,6 @@ Everything stays on your Mac, except for what the widgets look up: Weather uses 
 | `data/dashboard.js` | calls that WebKit has dropped since |
 | `data/Parsers` | the new data sources |
 | `tools/icon.m` | draws the icon |
-
-How it works:
-
-- The Dashboard is a full-screen window, so macOS does the sliding. An invisible window left on the previous Space leads back there.
-- In that Space the widget bar lies under everything. Opening it slides the background up, and the widgets it would cover are pushed up by its edge.
-- A closed widget is drawn by a small Core Image kernel (`sucked`). The ripple (`DBRing`, `bent`) bends the live board with QuartzCore's private mesh transform; without that class new widgets only fade in.
-
-Tests: `DB_FILES` names a folder of imported files. `--render`, `--board`, `--app`, `--import FROM TO` and `--setup-picture FILE` show nothing. `--space FOLDER` takes over the screen for about 14 seconds, `--space question` for about 9.
 
 ## License
 
