@@ -34,7 +34,7 @@ cd DashboardIsBack
 1. Open Dashboard and choose **Download Lion from Apple** (4.7 GB, free). Wait for the download to finish.
 2. Choose **Choose Installer…**, or drag the downloaded `InstallMacOSX.dmg` to the window. An “Install Mac OS X Lion” app works too.
 
-Importing takes a few seconds and about 40 MB. Afterwards you can delete the download.
+Importing takes a few seconds and about 40 MB of additional storage. Afterwards you can delete the 4.7GB download.
 
 ## Use
 
